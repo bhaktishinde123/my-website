@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Important Question ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9ec4,#ffd6e7,#fff5f8);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:55px;
+    color:#d63384;
+    margin-bottom:40px;
+}
+
+.buttons{
+    position:relative;
+    width:500px;
+    height:250px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yesBtn{
+    background:#ff4d88;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    position:absolute;
+    left:280px;
+    top:0;
+    background:#555;
+    color:white;
+}
+
+#message{
+    display:none;
+    margin-top:40px;
+    font-size:35px;
+    color:#c2185b;
+    animation:pop 1s;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Do You Love Me? ❤️</h1>
+
+<div class="buttons">
+
+<button id="yesBtn">Yes ❤️</button>
+
+<button id="noBtn">No 😅</button>
+
+</div>
+
+<div id="message">
+    🥹 I knew it! ❤️<br><br>
+    You just made my day! 💖✨
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+noBtn.addEventListener("mouseover",()=>{
+
+    const parent=document.querySelector(".buttons");
+
+    const maxX=parent.clientWidth-120;
+    const maxY=parent.clientHeight-60;
+
+    const randomX=Math.random()*maxX;
+    const randomY=Math.random()*maxY;
+
+    noBtn.style.left=randomX+"px";
+    noBtn.style.top=randomY+"px";
+
+});
+
+yesBtn.addEventListener("click",()=>{
+
+    document.querySelector(".buttons").style.display="none";
+    message.style.display="block";
+
+    for(let i=0;i<80;i++){
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(20+Math.random()*30)+"px";
+        heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },7000);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
